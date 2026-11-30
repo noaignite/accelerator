@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@noaignite/style-guide": "workspace:*",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
