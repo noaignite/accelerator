@@ -33,7 +33,7 @@
     "@next/eslint-plugin-next": "16.4.6",
     "@noaignite/style-guide": "workspace:*",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "pagefind": "^1.6.0"
   },
   "engines": {
