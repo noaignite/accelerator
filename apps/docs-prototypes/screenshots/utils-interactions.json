@@ -1,0 +1,23 @@
+[
+  {
+    "variant": "reference",
+    "utilsSearchToClamp": true,
+    "desktopPackageSwitching": true,
+    "mobilePackageSwitching": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "portal",
+    "utilsSearchToClamp": true,
+    "desktopPackageSwitching": true,
+    "mobilePackageSwitching": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "workbench",
+    "utilsSearchToClamp": true,
+    "desktopPackageSwitching": true,
+    "mobilePackageSwitching": true,
+    "newConsoleErrors": []
+  }
+]

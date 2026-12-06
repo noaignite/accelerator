@@ -13,10 +13,21 @@ test('generated API links keep the chosen alternative and heading', () => {
 
 test('external links and local anchors are not captured by the prototype', () => {
   assert.equal(
-    contentLink('https://noaignite.dev/utils', 'index.md', 'portal'),
-    'https://noaignite.dev/utils',
+    contentLink('https://noaignite.dev/centra-types', 'index.md', 'portal'),
+    'https://noaignite.dev/centra-types',
   )
   assert.equal(contentLink('#example', 'react-utils/useElementSize.md', 'portal'), '#example')
+})
+
+test('utils overview and generated API links stay in the selected alternative', () => {
+  assert.equal(
+    contentLink('https://noaignite.dev/utils', 'index.md', 'portal'),
+    '/prototype/utils?variant=portal',
+  )
+  assert.equal(
+    contentLink('./clamp.md#example', 'utils/index.md', 'workbench'),
+    '/prototype/utils/clamp?variant=workbench#example',
+  )
 })
 
 test('search URLs preserve headings and queries, but similarly named routes are not captured', () => {

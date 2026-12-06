@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "reference",
+    "mobile": false,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "reference",
+    "mobile": true,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "portal",
+    "mobile": false,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "portal",
+    "mobile": true,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "workbench",
+    "mobile": false,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "workbench",
+    "mobile": true,
+    "bothPackageSearches": true,
+    "packageSwitching": true,
+    "navigation": true,
+    "newConsoleErrors": []
+  }
+]

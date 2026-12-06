@@ -1,5 +1,24 @@
 # Source inspiration
 
+## Round two / Navigation remake
+
+Revisited [Turborepo's actual documentation](https://turborepo.dev/docs) on
+2026-12-06 at desktop size, rather than borrowing its marketing landing page.
+The current docs use a flat header, restrained collapsible sidebar sections,
+a broad article column and a quiet right-hand outline. The prototype adapts
+that hierarchy into Introduction, Getting started and two collapsible package
+branches. It does not copy Turbo branding or introduce a Geistdocs dependency.
+
+Re-read the current open-source
+[docs layout](https://github.com/vercel/turborepo/blob/main/apps/docs/components/geistdocs/docs-layout.tsx)
+and [config](https://github.com/vercel/turborepo/blob/main/apps/docs/lib/geistdocs/config.tsx):
+the layout delegates to `@vercel/geistdocs/layout`, not a stock Fumadocs shell.
+The other two alternatives deliberately diverge: reading-first removes both
+persistent rails; package-first moves package selection above the article and
+replaces the API tree with a native picker.
+
+The references below document the original, superseded designs.
+
 Inspected on 2026-12-06. These are navigation and composition references, not
 third-party branding to reproduce. Both live pages and current open-source
 implementation files were inspected before implementation.

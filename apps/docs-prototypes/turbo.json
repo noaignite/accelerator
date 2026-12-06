@@ -2,7 +2,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build", "@noaignite/react-utils#build"],
+      "dependsOn": ["^build", "@noaignite/react-utils#build", "@noaignite/utils#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/README.md",
@@ -11,6 +11,8 @@
         "$TURBO_ROOT$/packages/*/package.json",
         "$TURBO_ROOT$/packages/react-utils/README.md",
         "$TURBO_ROOT$/packages/react-utils/src/**",
+        "$TURBO_ROOT$/packages/utils/README.md",
+        "$TURBO_ROOT$/packages/utils/src/**",
         "$TURBO_ROOT$/scripts/buildPackageDocs.ts",
         "$TURBO_ROOT$/scripts/docsUtils.ts"
       ],
@@ -25,7 +27,7 @@
       ]
     },
     "dev": {
-      "dependsOn": ["@noaignite/react-utils#build:docs"]
+      "dependsOn": ["@noaignite/react-utils#build:docs", "@noaignite/utils#build:docs"]
     },
     "lint": {
       "dependsOn": ["^lint", "build"]

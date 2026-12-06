@@ -1,4 +1,4 @@
 ---
 ---
 
-Docs: Add three isolated Fumadocs prototype alternatives for comparing Accelerator documentation layouts without replacing the production Nextra site.
+Docs: Add three isolated Fumadocs navigation prototypes with React utilities and framework-agnostic utilities, comparing Turbo-style grouped navigation, focused reading, and horizontal package navigation without replacing the production Nextra site.

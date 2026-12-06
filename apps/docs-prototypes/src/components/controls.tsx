@@ -12,9 +12,9 @@ import { useEffect, type ReactNode } from 'react'
 import { getVariant, variants, variantLink, type Variant } from '../../scripts/links'
 
 export const labels = {
-  reference: '01 / Reference',
-  portal: '02 / Package portal',
-  workbench: '03 / Workbench',
+  reference: '01 / Turbo-style',
+  portal: '02 / Reading-first',
+  workbench: '03 / Package-first',
 }
 
 export function Provider({ children }: { children: ReactNode }) {
@@ -35,6 +35,8 @@ function VariantSearchDialog(props: DefaultSearchDialogProps) {
       links={[
         ['Getting started', variantLink('/prototype', variant)],
         ['useElementSize', variantLink('/prototype/react-utils/useElementSize', variant)],
+        ['Utilities', variantLink('/prototype/utils', variant)],
+        ['clamp', variantLink('/prototype/utils/clamp', variant)],
       ]}
     />
   )

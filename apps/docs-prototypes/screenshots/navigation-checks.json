@@ -1,0 +1,194 @@
+[
+  {
+    "file": "navigation-reference-home-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-home-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-home-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-home-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-api-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-api-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-api-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-reference-api-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": true
+  },
+  {
+    "file": "navigation-portal-home-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-home-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-home-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-home-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-api-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-api-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-api-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-portal-api-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-home-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-home-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-home-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-home-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["Getting started"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-api-desktop-light.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-api-desktop-dark.png",
+    "width": 1440,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-api-mobile-light.png",
+    "width": 390,
+    "overflow": false,
+    "dark": false,
+    "headings": ["clamp"],
+    "leftRail": false
+  },
+  {
+    "file": "navigation-workbench-api-mobile-dark.png",
+    "width": 390,
+    "overflow": false,
+    "dark": true,
+    "headings": ["clamp"],
+    "leftRail": false
+  }
+]

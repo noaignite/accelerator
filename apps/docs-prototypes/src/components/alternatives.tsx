@@ -5,6 +5,7 @@ import { DocsPage, DocsTitle, DocsDescription } from 'fumadocs-ui/layouts/notebo
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { variantLink, type Variant } from '../../scripts/links'
+import type { PrototypePackage } from '../../scripts/packages'
 import { catalogue } from '../lib/catalogue'
 import { Brand, BrandContent } from './brand'
 import { Tools } from './controls'
@@ -18,6 +19,9 @@ export type DocumentView = {
   tree: PageTree.Root
   children: ReactNode
   links: { name: string; url: string }[]
+  activePackage: PrototypePackage
+  packageContext: boolean
+  packageLinks: (PrototypePackage & { count: number; apis: { name: string; url: string }[] })[]
 }
 
 function documentHref(slug: string, variant: Variant) {
@@ -48,10 +52,14 @@ function Navigation({
   variant,
   slug,
   links,
+  packageLinks,
+  activePackage,
 }: {
   variant: Variant
   slug: string
   links: DocumentView['links']
+  packageLinks: DocumentView['packageLinks']
+  activePackage: PrototypePackage
 }) {
   return (
     <nav className="document-navigation" aria-label="Documentation">
@@ -66,13 +74,17 @@ function Navigation({
         Contributing
       </Link>
       <span className="nav-section">PACKAGES</span>
-      <Link
-        aria-current={slug === 'react-utils' ? 'page' : undefined}
-        href={documentHref('react-utils', variant)}
-      >
-        React utilities <span className="nav-count">{links.length}</span>
-      </Link>
-      <span className="nav-section">API REFERENCE</span>
+      {packageLinks.map((pkg) => (
+        <Link
+          key={pkg.slug}
+          aria-current={slug === pkg.slug ? 'page' : undefined}
+          data-active-package={slug.startsWith(pkg.slug) || undefined}
+          href={documentHref(pkg.slug, variant)}
+        >
+          {pkg.label} <span className="nav-count">{pkg.count}</span>
+        </Link>
+      ))}
+      <span className="nav-section">{activePackage.label.toUpperCase()} / API</span>
       {links.map((link) => (
         <Link
           key={link.url}
@@ -80,6 +92,24 @@ function Navigation({
           aria-current={link.url === `/prototype/${slug}` ? 'page' : undefined}
         >
           {link.name}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+function PackageTabs({ view, variant }: { view: DocumentView; variant: Variant }) {
+  return (
+    <nav className="package-tabs" aria-label="Switch package">
+      {view.packageLinks.map((pkg) => (
+        <Link
+          key={pkg.slug}
+          href={documentHref(pkg.slug, variant)}
+          aria-current={view.slug.startsWith(pkg.slug) ? 'page' : undefined}
+        >
+          <span>{pkg.label}</span>
+          <code>@noaignite/{pkg.slug}</code>
+          <span>{pkg.count} APIs</span>
         </Link>
       ))}
     </nav>
@@ -117,25 +147,29 @@ export function Reference(view: DocumentView) {
   return (
     <div className="variant-reference">
       <DocsLayout
+        key={view.packageContext ? view.activePackage.slug : 'overview'}
         tree={view.tree}
         nav={{ title: <BrandContent />, url: '/prototype?variant=reference', mode: 'top' }}
         links={[
           { text: 'Design lab', url: '/' },
           { text: 'GitHub', url: 'https://github.com/noaignite/accelerator' },
         ]}
-        sidebar={{ collapsible: false, defaultOpenLevel: 2 }}
+        sidebar={{ collapsible: false, defaultOpenLevel: 1 }}
       >
         <DocsPage toc={view.toc}>
           <div className="reference-kicker">
             DOCUMENTATION{' '}
-            <span>/ {view.slug.startsWith('react-utils') ? 'REACT UTILITIES' : 'OVERVIEW'}</span>
+            <span>
+              / {view.packageContext ? view.activePackage.label.toUpperCase() : 'OVERVIEW'}
+            </span>
           </div>
           <DocsTitle>{view.title}</DocsTitle>
           <DocsDescription>{view.description}</DocsDescription>
+          <PackageTabs view={view} variant="reference" />
           <div className="reference-meta">
             <span>TypeScript first</span>
             <span>Open source · MIT</span>
-            <Link href="/prototype/react-utils?variant=reference">Package index →</Link>
+            <Link href={documentHref(view.activePackage.slug, 'reference')}>Package index →</Link>
           </div>
           {view.children}
         </DocsPage>
@@ -146,10 +180,13 @@ export function Reference(view: DocumentView) {
 
 export function Portal(view: DocumentView) {
   const isHome = view.slug === ''
+  const contextLabel = view.packageContext
+    ? `@NOAIGNITE / ${view.activePackage.slug.toUpperCase()}`
+    : 'ACCELERATOR / GUIDES'
   return (
     <div className="variant-portal">
       <Header variant="portal" />
-      <MobileNavigation key={view.slug} variant="portal" slug={view.slug} links={view.links} />
+      <MobileNavigation key={view.slug} variant="portal" {...view} />
       {isHome ? (
         <>
           <section className="portal-hero">
@@ -202,14 +239,14 @@ export function Portal(view: DocumentView) {
                   key={pkg.slug}
                   className="package-card"
                   href={
-                    pkg.slug === 'react-utils'
-                      ? '/prototype/react-utils?variant=portal'
+                    pkg.local
+                      ? documentHref(pkg.slug, 'portal')
                       : `https://noaignite.dev/${pkg.slug}`
                   }
                 >
                   <div className="package-card-top">
                     <span className="package-symbol">{packageSymbol(pkg.slug)}</span>
-                    <span>{pkg.slug === 'react-utils' ? 'LOCAL PREVIEW' : 'LIVE DOCS ↗'}</span>
+                    <span>{pkg.local ? 'LOCAL PREVIEW' : 'LIVE DOCS ↗'}</span>
                   </div>
                   <h3>{pkg.slug}</h3>
                   <p>{pkg.description}</p>
@@ -226,10 +263,10 @@ export function Portal(view: DocumentView) {
       <div className={`portal-doc-grid ${isHome ? 'portal-guide' : ''}`} id="guide">
         <aside className="portal-sidebar">
           <span className="eyebrow">THE DOCUMENTATION</span>
-          <Navigation variant="portal" slug={view.slug} links={view.links} />
+          <Navigation variant="portal" {...view} />
         </aside>
         <main className="portal-article">
-          <p className="eyebrow">{isHome ? 'START BUILDING' : '@NOAIGNITE / REACT-UTILS'}</p>
+          <p className="eyebrow">{isHome ? 'START BUILDING' : contextLabel}</p>
           <h1>{view.title}</h1>
           <p className="document-description">{view.description}</p>
           {view.children}
@@ -241,26 +278,38 @@ export function Portal(view: DocumentView) {
 }
 
 export function Workbench(view: DocumentView) {
-  const isApi = view.slug.startsWith('react-utils/')
+  const isApi = view.slug.startsWith(`${view.activePackage.slug}/`)
+  const showIntro = view.slug === '' || (view.packageContext && !isApi)
   return (
     <div className="variant-workbench">
       <Header variant="workbench" />
-      <MobileNavigation key={view.slug} variant="workbench" slug={view.slug} links={view.links} />
+      <MobileNavigation key={view.slug} variant="workbench" {...view} />
       <div className="workbench-grid">
         <aside className="workbench-sidebar">
           <div className="workspace-label">
             <span>◈</span>
             <div>
-              React workspace<small>@noaignite/react-utils</small>
+              {view.packageContext ? view.activePackage.label : 'Package workspace'}
+              <small>
+                {view.packageContext
+                  ? `@noaignite/${view.activePackage.slug}`
+                  : 'React utilities + Utilities'}
+              </small>
             </div>
           </div>
-          <Navigation variant="workbench" slug={view.slug} links={view.links} />
+          <Navigation variant="workbench" {...view} />
         </aside>
         <main className="workbench-article">
           <div className="workbench-breadcrumb">
             <Link href="/prototype?variant=workbench">Docs</Link>
-            <span>/</span>
-            <Link href="/prototype/react-utils?variant=workbench">React utilities</Link>
+            {view.packageContext ? (
+              <>
+                <span>/</span>
+                <Link href={documentHref(view.activePackage.slug, 'workbench')}>
+                  {view.activePackage.label}
+                </Link>
+              </>
+            ) : null}
             {isApi ? (
               <>
                 <span>/</span>
@@ -270,15 +319,16 @@ export function Workbench(view: DocumentView) {
           </div>
           <div className="workbench-heading">
             <div>
-              <span className="eyebrow">{isApi ? 'HOOK REFERENCE' : 'THE SHARED TOOLKIT'}</span>
+              <span className="eyebrow">
+                {isApi ? view.activePackage.referenceLabel : 'THE SHARED TOOLKIT'}
+              </span>
               <h1>{view.title}</h1>
               <p className="document-description">{view.description}</p>
             </div>
             <span className="typescript-badge">TS</span>
           </div>
-          {view.slug === 'react-utils/useElementSize' ? (
-            <WorkbenchPreview />
-          ) : (
+          {view.slug === 'react-utils/useElementSize' ? <WorkbenchPreview /> : null}
+          {showIntro ? (
             <div className="workbench-start">
               <span className="eyebrow">A GOOD PLACE TO START</span>
               <div>
@@ -287,17 +337,19 @@ export function Workbench(view: DocumentView) {
                   <br />
                   Better building blocks.
                 </h2>
-                <p>
-                  Explore a real generated hook reference, with an illustrative usage preview
-                  alongside the API.
-                </p>
+                <p>{view.activePackage.description}</p>
               </div>
-              <Link href="/prototype/react-utils/useElementSize?variant=workbench">
-                Explore useElementSize ↗
+              <Link
+                href={documentHref(
+                  `${view.activePackage.slug}/${view.activePackage.example}`,
+                  'workbench',
+                )}
+              >
+                Explore {view.activePackage.example} ↗
               </Link>
-              <code>pnpm add @noaignite/react-utils</code>
+              <code>pnpm add @noaignite/{view.activePackage.slug}</code>
             </div>
-          )}
+          ) : null}
           <div className="source-heading">
             <span>Documentation</span>
             <span>From repository source</span>

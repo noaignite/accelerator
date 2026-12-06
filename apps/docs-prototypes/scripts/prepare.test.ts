@@ -17,3 +17,11 @@ test('preparing content removes obsolete generated API routes', () => {
     if (fs.existsSync(obsolete)) fs.unlinkSync(obsolete)
   }
 })
+
+test('preparing content includes real utils package and generated clamp documentation', () => {
+  execFileSync(process.execPath, ['scripts/prepare.ts'], {
+    env: { ...process.env, TURBO_HASH: 'prototype-content-test' },
+  })
+  assert.match(fs.readFileSync('content/utils/index.md', 'utf8'), /@noaignite\/utils/)
+  assert.match(fs.readFileSync('content/utils/clamp.md', 'utf8'), /clamp/)
+})

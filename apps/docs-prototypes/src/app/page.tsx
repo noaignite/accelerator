@@ -6,31 +6,31 @@ const alternatives = [
   {
     key: 'reference',
     number: '01',
-    title: 'Less interface.\nMore reference.',
-    name: 'The reference',
+    title: 'A simpler tree.\nA familiar rhythm.',
+    name: 'Turbo-style',
     description:
-      'A quiet reading surface. Persistent, dense navigation. The shortest path from a question to an answer.',
-    inspiration: 'Zod + nuqs',
+      'A quiet, collapsible tree inspired by Turbo’s current docs. Packages open on demand, not one long list of APIs.',
+    inspiration: 'Turborepo docs',
     className: 'mini-reference',
   },
   {
     key: 'portal',
     number: '02',
-    title: 'One toolkit.\nMany starting points.',
-    name: 'The package portal',
+    title: 'Close the sidebar.\nOpen the page.',
+    name: 'Reading-first',
     description:
-      'A front door for the whole monorepo. Discover packages by purpose, then step into their documentation.',
-    inspiration: 'Turborepo',
+      'No persistent sidebar. A focused reading column, search, and an on-demand browse panel when you need it.',
+    inspiration: 'Editorial / on-demand navigation',
     className: 'mini-portal',
   },
   {
     key: 'workbench',
     number: '03',
-    title: 'See the pattern.\nThen build with it.',
-    name: 'The workbench',
+    title: 'Choose a package.\nJump to an API.',
+    name: 'Package-first',
     description:
-      'A hands-on reference for React developers. Examples, installation and API details share the same workspace.',
-    inspiration: 'shadcn/ui',
+      'Horizontal package tabs and a compact API picker. Switch context without scanning a left-hand navigation tree.',
+    inspiration: 'Horizontal / contextual navigation',
     className: 'mini-workbench',
   },
 ]
@@ -41,16 +41,16 @@ export default function Page() {
       <div className="chooser">
         <header className="lab-header">
           <Brand />
-          <span>EXPLORATION / 001</span>
+          <span>EXPLORATION / 002 · NAVIGATION</span>
           <Tools />
         </header>
         <main>
           <div className="lab-intro">
             <p className="eyebrow">ACCELERATOR DESIGN LAB · FUMADOCS</p>
             <h1>
-              A better home
+              A clearer way
               <br />
-              for the things we build<span className="accent">.</span>
+              through the toolkit<span className="accent">.</span>
             </h1>
             <p>
               Three directions. One real toolkit. Explore the same documentation
@@ -78,8 +78,8 @@ export default function Page() {
                     <div className="mini-sidebar">
                       <b>Getting started</b>
                       <span>Overview</span>
-                      <span>React utilities</span>
-                      <span>API reference</span>
+                      <span>React utilities ›</span>
+                      <span>Utilities ›</span>
                       <span>Contributing</span>
                     </div>
                     <div className="mini-content">
@@ -92,9 +92,8 @@ export default function Page() {
                         <span>from</span> &apos;@noaignite/react-utils&apos;
                       </div>
                       <div className="mini-tiles">
-                        <i>React</i>
-                        <i>TypeScript</i>
-                        <i>Tooling</i>
+                        <i>React utilities</i>
+                        <i>Utilities</i>
                       </div>
                     </div>
                   </div>
@@ -113,6 +112,12 @@ export default function Page() {
                     href={`/prototype/react-utils/useElementSize?variant=${item.key}`}
                   >
                     Compare API page →
+                  </Link>
+                  <Link
+                    className="api-shortcut"
+                    href={`/prototype/utils/clamp?variant=${item.key}`}
+                  >
+                    Compare utils API →
                   </Link>
                 </div>
               </section>

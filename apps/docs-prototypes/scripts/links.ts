@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { prototypePackages } from './packages.ts'
 
 export const variants = ['reference', 'portal', 'workbench'] as const
 export type Variant = (typeof variants)[number]
@@ -23,8 +24,10 @@ export function contentLink(href: string, filePath: string, variant: Variant) {
     if (
       production.hostname === 'noaignite.dev' &&
       (production.pathname === '/' ||
-        production.pathname === '/react-utils' ||
-        production.pathname.startsWith('/react-utils/'))
+        prototypePackages.some(
+          ({ slug }) =>
+            production.pathname === `/${slug}` || production.pathname.startsWith(`/${slug}/`),
+        ))
     ) {
       return variantLink(
         `/prototype${production.pathname.replace(/\/$/, '')}${production.search}${production.hash}`,
@@ -35,7 +38,7 @@ export function contentLink(href: string, filePath: string, variant: Variant) {
   if (/^(?:[a-z]+:|\/\/|\/)/i.test(href)) return href
   const url = new URL(href, `https://prototype.local/${filePath}`)
   if (
-    !url.pathname.startsWith('/react-utils/') &&
+    !prototypePackages.some(({ slug }) => url.pathname.startsWith(`/${slug}/`)) &&
     !['/README.md', '/index.md', '/Contributing.md'].includes(url.pathname)
   ) {
     return `https://github.com/noaignite/accelerator/blob/main${url.pathname}${url.search}${url.hash}`

@@ -1,5 +1,33 @@
 # Validation and review
 
+## Navigation remake / Round two
+
+The active layouts supersede the original comparison below:
+`reference` = Turbo-style grouped tree, `portal` = Reading-first browse panel,
+`workbench` = Package-first horizontal tabs and native API picker.
+Both local packages and all 63 generated API pages remain available.
+
+- Prototype `lint`, `test:types`, `test:unit` (7 tests), and `build` passed.
+- Captured 24 new `navigation-*` home/API screenshots: three layouts, desktop
+  1440×1000/mobile 390×844, light/dark. `navigation-checks.json` records correct
+  headings, theme state, and no horizontal page overflow.
+- `navigation-interactions.json` records search for both `clamp` and
+  `useElementSize`, package switching, mobile browse navigation, Reading-first's
+  browse-to-API path, and Package-first's native API selection on both screen
+  sizes, without new console errors.
+- Full `pnpm test` was rerun for the remake and passed: 374 unit tests, plus
+  repository lint, types and package checks. Independent reviews below are
+  historical; the separate remake review is described next.
+- An independent review of the remake found a skip-navigation target issue.
+  The skip link now targets the focusable article main instead of the wrapper
+  containing the header and navigation. Browser checks confirmed Enter moves
+  keyboard focus into the article main for every layout.
+- One redundant standalone build overlapped the full suite's build and was
+  refused by Next's build lock. Rerunning it sequentially passed.
+- No dependencies added; production Nextra and published-package source remain unchanged.
+
+The remaining evidence is historical and describes round one.
+
 Validated locally on 2026-12-06 against `origin/main`
 (`e7d26a87bef762ffd48381fa31b540e6c0d7f876`) in the independent
 `feat/fumadocs-prototypes` Orca workspace (local host, parent none).
@@ -72,3 +100,25 @@ The reviewer reported **no outstanding findings** from that review.
   changed or expanded.
 - No accessibility audit, browser certification, deployment, push, PR, release,
   production migration or final design selection was performed.
+
+## Multiple-package follow-up
+
+- Added the actual `utils` README and all **29 generated utility API pages**.
+  Both packages now expose **63 API pages** in total. No dependencies or published
+  package sources changed.
+- Package-aware navigation, API lists, headings, examples and search work across
+  all three alternatives. Reference has explicit package cards and opens the
+  selected package's tree; Portal puts the two local package cards first.
+  Workbench distinguishes function references from hook references.
+- Shared guides retain neutral context rather than inheriting React ownership.
+- New link-mapping and real-generation tests were observed failing before the
+  implementation and passing afterward. There are now seven prototype tests.
+- Full `pnpm test` passed with **374 unit tests across 73 files**; targeted
+  lint/types/build checks also passed.
+- `utils-interactions.json` records successful search-to-clamp and desktop/mobile
+  package switching for every alternative, without new console errors.
+- `utils-checks.json` records 24 additional overview/API captures at the same
+  desktop/mobile sizes, in light/dark, with no horizontal page overflow.
+  Original captures document the initial single-package exploration.
+- Incremental independent Standards review: no material findings, low risk.
+  Spec review: no blocking findings; its minor shared-guide context note was fixed.
