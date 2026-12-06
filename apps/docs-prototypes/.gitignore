@@ -1,0 +1,6 @@
+.next/
+.source/
+content/
+public/
+next-env.d.ts
+*.tsbuildinfo

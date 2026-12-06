@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "reference",
+    "searchResultNavigation": true,
+    "returnLink": true,
+    "mobileMenuApiLink": true,
+    "menuClosesAfterNavigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "portal",
+    "searchResultNavigation": true,
+    "returnLink": true,
+    "mobileMenuApiLink": true,
+    "menuClosesAfterNavigation": true,
+    "newConsoleErrors": []
+  },
+  {
+    "variant": "workbench",
+    "searchResultNavigation": true,
+    "returnLink": true,
+    "mobileMenuApiLink": true,
+    "menuClosesAfterNavigation": true,
+    "newConsoleErrors": []
+  }
+]

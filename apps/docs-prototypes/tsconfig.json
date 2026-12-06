@@ -1,0 +1,12 @@
+{
+  "extends": "@noaignite/style-guide/typescript/next",
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": { "~/*": ["./src/*"] }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,40 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build", "@noaignite/react-utils#build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/README.md",
+        "$TURBO_ROOT$/CONTRIBUTING.md",
+        "$TURBO_ROOT$/apps/docs/public/accelerator-logo.png",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/react-utils/README.md",
+        "$TURBO_ROOT$/packages/react-utils/src/**",
+        "$TURBO_ROOT$/scripts/buildPackageDocs.ts",
+        "$TURBO_ROOT$/scripts/docsUtils.ts"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        ".source/**",
+        "content/**",
+        "public/**",
+        "next-env.d.ts"
+      ]
+    },
+    "dev": {
+      "dependsOn": ["@noaignite/react-utils#build:docs"]
+    },
+    "lint": {
+      "dependsOn": ["^lint", "build"]
+    },
+    "test:types": {
+      "dependsOn": ["build"]
+    },
+    "test:unit": {
+      "dependsOn": ["build"]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "docs-prototypes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/prepare.ts && next dev --port 3100",
+    "build": "node scripts/prepare.ts && next build",
+    "start": "next start --port 3100",
+    "lint": "eslint .",
+    "test:types": "node scripts/prepare.ts && fumadocs-mdx && tsc --noEmit",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@orama/core": "1.2.19",
+    "fumadocs-core": "16.19.11",
+    "fumadocs-mdx": "15.6.6",
+    "fumadocs-ui": "16.19.11",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.4.6",
+    "@noaignite/style-guide": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.3",
+    "tailwindcss": "4.3.5"
+  }
+}
