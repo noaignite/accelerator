@@ -123,7 +123,7 @@ Root commands run unfiltered Turbo tasks:
 
 | Command                    | Purpose                                                                    |
 | -------------------------- | -------------------------------------------------------------------------- |
-| `pnpm build`               | Build all packages and the docs site, including its search index.          |
+| `pnpm build`               | Build all packages and the docs site, including prerendered routes.        |
 | `pnpm dev`                 | Generate package docs and start docs development; no compilation required. |
 | `pnpm start`               | Serve built apps; run `pnpm build` first.                                  |
 | `pnpm packages:build`      | Build complete package artifacts, including `dist/docs`.                   |
@@ -131,8 +131,13 @@ Root commands run unfiltered Turbo tasks:
 
 Pass server options with `--`, e.g. `pnpm dev -- --port 3001` (also works for `start`).
 For docs-only deployments, run `pnpm -F docs build` from the repository root.
-Do not use direct `next build`: it skips content preparation, route checks, and search indexing.
-Direct docs-app `dev` requires `pnpm packages:build-docs` first.
+Do not use direct `next build`: it skips content preparation and route checks.
+Direct docs-app `dev` and `build` prepare package docs automatically.
+
+The documentation site uses Fumadocs with the Spectrum dark theme. Run
+`pnpm -F docs dev` for local development at http://localhost:3000.
+Fumadocs builds its search index from the same generated content and serves
+queries at `/api/search`; a separate Pagefind post-build step is no longer needed.
 
 Turbo restores complete package and site outputs, including content and search.
 Keep package docs after tsdown, which cleans `dist`. When adding a documented

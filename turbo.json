@@ -79,7 +79,7 @@
         "!.next/dev/**",
         ".next/**",
         "next-env.d.ts",
-        "public/_pagefind/**",
+        ".source/**",
         "src/content/**"
       ]
     },
