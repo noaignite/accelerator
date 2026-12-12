@@ -201,6 +201,7 @@ a:hover {
   border-radius: 0;
 }
 .document-navigation a[aria-current='page'] {
+  border-radius: 0;
   background: var(--soft);
   color: var(--accent-ink);
   box-shadow: inset 2px 0 var(--accent);
