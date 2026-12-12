@@ -20,8 +20,8 @@ next-env.d.ts
 storybook-static
 
 # docs
-apps/docs/public/_pagefind/
 apps/docs/src/content/
+docs/screenshots/
 
 # misc
 .DS_Store
