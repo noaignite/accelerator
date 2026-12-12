@@ -1,70 +1,26 @@
 import type { Metadata, Viewport } from 'next'
-import Image from 'next/image'
-import { Footer, Layout, Navbar } from 'nextra-theme-docs'
-import 'nextra-theme-docs/style.css'
-import { getPageMap } from 'nextra/page-map'
 import type { ReactNode } from 'react'
 import packageJson from '../../package.json'
-
-const SITE_NAME = 'NoA Accelerator'
-const REPO_URL = packageJson.repository.url.replace(/\.git$/, '')
+import { Provider } from '../components/provider'
+import './global.css'
 
 export const metadata: Metadata = {
+  title: { default: 'NoA Accelerator', template: '%s | NoA Accelerator' },
   description: packageJson.description,
-  generator: 'Next.js',
-  icons: {
-    icon: '/accelerator-logo.png',
-  },
   metadataBase: new URL(packageJson.homepage),
-  title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
-  },
+  icons: { icon: '/ignite-icon.svg' },
 }
 
 export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  themeColor: '#151214',
+  colorScheme: 'dark',
 }
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const navbar = (
-    <Navbar
-      logo={
-        <div style={{ display: 'flex', gap: 12 }}>
-          <Image
-            alt={packageJson.author}
-            height={24}
-            src="/accelerator-logo.png"
-            width={24}
-            style={{ width: 24, height: 24 }}
-          />
-          <span>{SITE_NAME}</span>
-          <span style={{ opacity: 0.7, fontSize: 14, alignSelf: 'end' }}>
-            {`v${packageJson.version}`}
-          </span>
-        </div>
-      }
-      projectLink={REPO_URL}
-    />
-  )
-  const pageMap = await getPageMap()
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body>
-        <Layout
-          navbar={navbar}
-          footer={<Footer>{`MIT ${new Date().getFullYear()} © ${SITE_NAME}.`}</Footer>}
-          editLink={null}
-          docsRepositoryBase={REPO_URL}
-          sidebar={{ defaultMenuCollapseLevel: 1 }}
-          pageMap={pageMap}
-        >
-          {children}
-        </Layout>
+        <Provider>{children}</Provider>
       </body>
     </html>
   )

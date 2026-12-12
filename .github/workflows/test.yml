@@ -61,7 +61,7 @@ jobs:
           NODE_VERSION: ${{ steps.node.outputs.node-version }}
         run: |
           year=$(date -u +%Y)
-          echo "prefix=turbo-v4-${RUNNER_OS:?}-${RUNNER_ARCH:?}-${ImageOS:?}-${ImageVersion:?}-node${NODE_VERSION:?}-${year:?}-" >> "$GITHUB_OUTPUT"
+          echo "prefix=turbo-v5-${RUNNER_OS:?}-${RUNNER_ARCH:?}-${ImageOS:?}-${ImageVersion:?}-node${NODE_VERSION:?}-${year:?}-" >> "$GITHUB_OUTPUT"
 
       - name: Restore Turbo tasks
         id: turbo-restore

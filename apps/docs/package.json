@@ -16,25 +16,29 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/prepareDocs.ts && next build",
-    "postbuild": "node scripts/verifyDocsRoutes.ts && node scripts/buildSearchIndex.ts",
-    "dev": "node ../../scripts/assembleDocsContent.ts && next dev",
+    "postbuild": "node scripts/verifyDocsRoutes.ts",
+    "dev": "node scripts/prepareDocs.ts && next dev",
     "lint": "eslint .",
     "start": "next start",
-    "test:types": "tsc --noEmit"
+    "test:types": "node scripts/prepareDocs.ts && fumadocs-mdx && tsc --noEmit",
+    "test:unit": "vitest run"
   },
   "dependencies": {
+    "fumadocs-core": "16.19.11",
+    "fumadocs-mdx": "15.6.6",
+    "fumadocs-ui": "16.19.11",
     "next": "16.4.6",
-    "nextra": "4.6.1",
-    "nextra-theme-docs": "4.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "16.4.6",
     "@noaignite/style-guide": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.3",
-    "pagefind": "^1.6.0"
+    "tailwindcss": "4.3.5"
   },
   "engines": {
     "node": ">=20.0.0"
