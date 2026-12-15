@@ -2,7 +2,7 @@ import { selectionEmptyResponse } from '@noaignite/centra-mocks'
 import { CentraProvider, PaymentEmbed } from '@noaignite/react-centra-checkout'
 import { render, screen, waitFor } from '@testing-library/react'
 import nock from 'nock'
-import React from 'react'
+import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const CENTRA_API_URL = 'https://mock-centra-checkout.com/api'
@@ -11,7 +11,7 @@ const mockGetSelection = (scope: nock.Scope, selectionReponse: Record<string, un
   return scope.get('/selection').reply(200, selectionReponse)
 }
 
-function CentraProviderWrapper(props: { children: React.ReactNode }) {
+function CentraProviderWrapper(props: { children: ReactNode }) {
   return (
     <CentraProvider
       apiUrl={CENTRA_API_URL}
