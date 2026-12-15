@@ -1,10 +1,11 @@
 import defaultComponents from 'fumadocs-ui/mdx'
-import { DocsBody } from 'fumadocs-ui/page'
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { contentLink } from '../../../scripts/links'
 import { DocsLayout } from '../../components/docs-layout'
+import { documentTitle } from '../../lib/navigation'
 import { packages } from '../../lib/packages'
 import { source } from '../../lib/source'
 
@@ -15,22 +16,6 @@ const titles: Record<string, string> = {
   Contributing: 'Contributing',
   Changelog: 'Changelog',
 }
-
-function documentTitle(title: string) {
-  return title.replace(/^@noaignite\/[^:]+: /, '')
-}
-
-const packageNavigation = packages.map((pkg) => ({
-  ...pkg,
-  pages: source
-    .getPages()
-    .filter((item) => item.slugs[0] === pkg.slug && item.slugs.length > 1)
-    .map((item) => ({
-      title: documentTitle(item.data.title),
-      url: item.url,
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title)),
-}))
 
 function getDocument(slug: string[] = []) {
   const page = source.getPage(slug)
@@ -63,23 +48,21 @@ export default async function Page({ params }: Props) {
   const MDX = page.data.body
   const toc = page.data.toc.filter((item) => item.depth > 1)
   return (
-    <DocsLayout
-      title={title}
-      description={description}
-      slug={key}
-      toc={toc}
-      packages={packageNavigation}
-    >
-      <DocsBody className={`source-body ${key === '' ? 'root-content' : ''}`}>
-        <MDX
-          components={{
-            ...defaultComponents,
-            a: ({ href = '', ...props }) => (
-              <Link {...props} href={contentLink(href, page.path, routes)} />
-            ),
-          }}
-        />
-      </DocsBody>
+    <DocsLayout>
+      <DocsPage toc={toc} footer={{ enabled: false }}>
+        <DocsTitle>{title}</DocsTitle>
+        <DocsDescription>{description}</DocsDescription>
+        <DocsBody className={`source-body ${key === '' ? 'root-content' : ''}`}>
+          <MDX
+            components={{
+              ...defaultComponents,
+              a: ({ href = '', ...props }) => (
+                <Link {...props} href={contentLink(href, page.path, routes)} />
+              ),
+            }}
+          />
+        </DocsBody>
+      </DocsPage>
     </DocsLayout>
   )
 }

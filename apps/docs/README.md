@@ -31,8 +31,10 @@ https://noaignite.dev.
 
 ## Maintenance
 
-The site is dark-only. Styling lives in `src/app/global.css`; navigation and
-the scroll-aware outline live in `src/components/`.
+The site is dark-only and extends Fumadocs' standard docs layout, mobile
+navigation, search trigger and scroll-aware table of contents.
+Brand overrides live in `src/app/global.css`; the page tree is assembled in
+`src/lib/navigation.ts`.
 `public/accelerator-logo.png` is used in the header and favicon.
 Generated content and `.source/` are not authored or committed. Published-package
 source remains the authority for package documentation.
