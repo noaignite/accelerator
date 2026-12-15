@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@source '../../node_modules/fumadocs-ui/dist';
+
+:root,
+.dark {
+  color-scheme: dark;
+  --color-fd-background: #151214;
+  --color-fd-foreground: #faf3f6;
+  --color-fd-muted: #36232e;
+  --color-fd-muted-foreground: #c3b4ba;
+  --color-fd-popover: #1b161a;
+  --color-fd-popover-foreground: #faf3f6;
+  --color-fd-card: #1b161a;
+  --color-fd-card-foreground: #faf3f6;
+  --color-fd-border: #403039;
+  --color-fd-primary: #ff9bce;
+  --color-fd-primary-foreground: #151015;
+  --color-fd-secondary: #36232e;
+  --color-fd-secondary-foreground: #faf3f6;
+  --color-fd-accent: #36232e;
+  --color-fd-accent-foreground: #faf3f6;
+  --color-fd-ring: #fd56ba;
+  --brand-spectrum: linear-gradient(110deg, #eecd4f, #f4916c 48%, #ff46cd);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 85% 0, #eecd4f0a, transparent 40%);
+}
+
+::selection {
+  background: #fd56ba;
+  color: #151015;
+}
+
+#nd-sidebar,
+#nd-subnav {
+  border-image: var(--brand-spectrum) 1;
+}
+
+#nd-sidebar a[data-active='true'],
+#nd-sidebar-mobile a[data-active='true'] {
+  border-radius: 0;
+  box-shadow: inset 2px 0 #fd56ba;
+}
+
+.source-body > h1,
+.root-content > p:first-child:has(img) {
+  display: none;
+}
+
+.source-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.source-body a {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

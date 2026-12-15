@@ -14,10 +14,9 @@ updates:
         patterns:
           - 'next'
           - '@next/eslint-plugin-next'
-      nextra:
+      fumadocs:
         patterns:
-          - 'nextra'
-          - 'nextra-theme-docs'
+          - 'fumadocs-*'
       react:
         patterns:
           - 'react'
