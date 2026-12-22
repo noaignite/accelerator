@@ -27,12 +27,12 @@
     "fumadocs-core": "16.20.6",
     "fumadocs-mdx": "15.6.6",
     "fumadocs-ui": "16.20.6",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "16.5.1",
+    "@next/eslint-plugin-next": "16.5.3",
     "@noaignite/style-guide": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/mdx": "2.0.14",
