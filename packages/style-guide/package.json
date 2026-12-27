@@ -42,7 +42,7 @@
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsdoc": "^65.4.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
